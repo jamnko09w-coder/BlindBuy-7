@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BlindBuy - ช้อปปิ้งโดยเสียงพูด</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --pink-main: #ff4081;
+      --pink-dark: #c2185b;
+      --pink-light: #ff80ab;
+      --bg: #fff;
+      --gray: #f5f5f5;
+      --text: #333;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--gray); color: var(--text); }
+
+    /* Header Banner */
+    .header-banner {
+      position: relative;
+      height: 240px;
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-dark));
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      overflow: hidden;
+    }
+    .banner-title {
+      font-size: 2.2rem;
+      font-weight: bold;
+      line-height: 1.1;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+      margin-bottom: 10px;
+    }
+    .banner-subtitle {
+      font-size: 1.2rem;
+      margin: 8px 0;
+    }
+    .banner-img {
+      position: absolute;
+      bottom: -10px;
+      right: 0;
+      height: 220px;
+      object-fit: contain;
+    }
+
+    /* Promo Cards */
+    .promo-cards {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 15px;
+      gap: 12px;
+    }
+    .promo-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      flex: 1;
+    }
+    .promo-card i { font-size: 2.8rem; color: var(--pink-main); margin-bottom: 10px; }
+    .promo-card p { font-size: 1rem; font-weight: bold; }
+
+    /* Grid Section */
+    .grid-section {
+      padding: 20px 15px;
+      background: white;
+    }
+    .grid-title { font-size: 1.3rem; margin-bottom: 15px; color: var(--pink-dark); }
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      text-align: center;
+    }
+    .grid-item {
+      background: #fff0f5;
+      border-radius: 14px;
+      padding: 12px 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .grid-item img { width: 55px; height: 55px; object-fit: contain; margin-bottom: 8px; }
+    .grid-item span { font-size: 0.85rem; display: block; }
+
+    /* Slider Section */
+    .slider-section {
+      margin: 25px 15px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      position: relative;
+    }
+    .slider-img { width: 100%; display: block; }
+    .slider-overlay {
+      position: absolute;
+      bottom: 30px;
+      left: 20px;
+      color: white;
+      font-size: 1.6rem;
+      font-weight: bold;
+      text-shadow: 3px 3px 8px black;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0; right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .nav-item {
+      text-align: center;
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+    .nav-item i { font-size: 1.8rem; color: var(--pink-main); margin-bottom: 4px; }
+    .nav-item.active i { color: var(--pink-dark); }
+
+    /* Voice Status */
+    .voice-status {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.9);
+      padding: 10px 20px;
+      border-radius: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      font-weight: bold;
+      z-index: 999;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Voice Status Indicator -->
+  <div id="voiceStatus" class="voice-status">กำลังฟังอยู่ค่ะ...</div>
+
+  <!-- Header Banner -->
+  <header class="header-banner">
+    <div class="banner-title">BlindBuy<br>ช้อปง่ายด้วยเสียง</div>
+    <div class="banner-subtitle">สำหรับผู้พิการทางสายตา</div>
+    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="ผู้ใช้พูดกับไมค์" class="banner-img">
+  </header>
+
+  <!-- Promo Cards -->
+  <div class="promo-cards">
+    <div class="promo-card">
+      <i class="fas fa-microphone"></i>
+      <p>สั่งซื้อด้วยเสียง</p>
+    </div>
+    <div class="promo-card">
+      <i class="fas fa-truck-fast"></i>
+      <p>ส่งเร็วจากหลายร้าน</p>
+    </div>
+  </div>
+
+  <!-- Popular Categories Grid -->
+  <section class="grid-section">
+    <h3 class="grid-title">หมวดหมู่ยอดนิยม</h3>
+    <div class="promo-grid">
+      <div class="grid-item">
+        <img src="https://img.icons8.com/color/96/water-bottle.png" alt="น้ำดื่ม">
+        <span>เครื่องดื่ม</span>
+      </div>
+      <div class="grid-item">
+        <img src="https://img.icons8.com/color/96/snacks.png" alt="ขนม">
+        <span>ขนมขบเคี้ยว</span>
+      </div>
+      <div class="grid-item">
+        <img src="https://img.icons8.com/color/96/shopping-basket.png" alt="ของใช้">
+        <span>ของใช้ในบ้าน</span>
+      </div>
+      <div class="grid-item">
+        <img src="https://img.icons8.com/color/96/discount.png" alt="โปรโมชั่น">
+        <span>ส่วนลดพิเศษ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promotion Slider -->
+  <section class="slider-section">
+    <div style="position: relative;">
+      <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80" alt="โปรโมชั่นพิเศษ" class="slider-img">
+      <div class="slider-overlay">เริ่มต้นใช้งานฟรี!<br>สั่งซื้อด้วยเสียงง่ายๆ</div>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-item active">
+      <i class="fas fa-home"></i>
+      <div>หน้าหลัก</div>
+    </div>
+    <div class="nav-item">
+      <i class="fas fa-microphone-lines"></i>
+      <div>สั่งด้วยเสียง</div>
+    </div>
+    <div class="nav-item">
+      <i class="fas fa-shopping-cart"></i>
+      <div>ตะกร้า</div>
+    </div>
+    <div class="nav-item">
+      <i class="fas fa-history"></i>
+      <div>ประวัติ</div>
+    </div>
+    <div class="nav-item">
+      <i class="fas fa-user"></i>
+      <div>บัญชี</div>
+    </div>
+  </nav>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js"></script>
+
+  <script>
+    // Firebase Configuration - เปลี่ยนเป็น config ของคุณจริง ๆ
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "your-project.firebaseapp.com",
+      projectId: "your-project",
+      storageBucket: "your-project.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // Initialize Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore(app);
+    const auth = firebase.auth(app);
+
+    // Web Speech API
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'th-TH';
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    const status = document.getElementById('voiceStatus');
+    let cart = []; // ตะกร้าสินค้า (เก็บใน memory ชั่วคราว)
+
+    // Voice Events
+    recognition.onstart = () => {
+      status.textContent = 'กำลังฟังอยู่ค่ะ...';
+    };
+
+    recognition.onend = () => {
+      setTimeout(() => recognition.start(), 500); // เริ่มฟังใหม่ทันที
+    };
+
+    recognition.onerror = (e) => {
+      status.textContent = 'มีปัญหา ลองใหม่ค่ะ';
+      console.error('Speech recognition error', e);
+    };
+
+    recognition.onresult = (event) => {
+      const cmd = event.results[0][0].transcript.toLowerCase().trim();
+      status.textContent = `คุณพูด: ${cmd}`;
+      processCommand(cmd);
+    };
+
+    // เริ่มต้นเมื่อโหลดหน้า
+    window.onload = () => {
+      speak('ยินดีต้อนรับสู่ BlindBuy พูดคำสั่งได้เลยค่ะ เช่น น้ำดื่ม หรือ สรุปตะกร้า');
+      recognition.start();
+    };
+
+    // Text-to-Speech function
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'th-TH';
+      utterance.rate = 0.9;
+      speechSynthesis.speak(utterance);
+    }
+
+    // Process voice commands
+    async function processCommand(cmd) {
+      if (cmd.includes('น้ำดื่ม')) {
+        speak('พบน้ำดื่มขนาด 1 ลิตร ราคา 10 บาท จาก Big C คะแนน 4.5 ดาว ต้องการเพิ่มลงตะกร้าไหมคะ');
+      } 
+      else if (cmd.includes('เพิ่ม')) {
+        const item = { name: 'น้ำดื่ม', price: 10, store: 'Big C' };
+        cart.push(item);
+        
+        try {
+          await db.collection('carts').doc(auth.currentUser?.uid || 'anon').set({ items: cart });
+          speak(`เพิ่มลงตะกร้าเรียบร้อย รวม ${cart.length} รายการ`);
+        } catch (e) {
+          speak('เกิดข้อผิดพลาดในการบันทึกตะกร้า');
+          console.error(e);
+        }
+      } 
+      else if (cmd.includes('สรุปตะกร้า') || cmd.includes('สรุป')) {
+        if (cart.length === 0) {
+          speak('ตะกร้าว่างเปล่าค่ะ');
+        } else {
+          const total = cart.reduce((sum, i) => sum + i.price, 0);
+          const itemsText = cart.map(i => i.name).join(' และ ');
+          speak(`ตะกร้ามี ${itemsText} รวม ${total} บาท คุณต้องการยืนยันสั่งซื้อไหมคะ`);
+        }
+      } 
+      else if (cmd.includes('ยืนยัน') || cmd.includes('สั่งซื้อ')) {
+        if (cart.length > 0) {
+          try {
+            await db.collection('orders').add({
+              userId: auth.currentUser?.uid || 'anon',
+              items: cart,
+              total: cart.reduce((sum, i) => sum + i.price, 0),
+              status: 'pending',
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            cart = [];
+            speak('สั่งซื้อเรียบร้อย สินค้าจะส่งภายใน 1-3 วันค่ะ');
+          } catch (e) {
+            speak('เกิดข้อผิดพลาดในการสั่งซื้อ');
+            console.error(e);
+          }
+        } else {
+          speak('ไม่มีสินค้าในตะกร้า');
+        }
+      } 
+      else if (cmd.includes('ยกเลิก')) {
+        cart = [];
+        speak('ยกเลิกตะกร้าเรียบร้อยค่ะ');
+      } 
+      else if (cmd.includes('ประวัติ')) {
+        try {
+          const snap = await db.collection('orders')
+            .where('userId', '==', auth.currentUser?.uid || 'anon')
+            .orderBy('createdAt', 'desc')
+            .limit(1)
+            .get();
+          
+          if (!snap.empty) {
+            const order = snap.docs[0].data();
+            const itemsText = order.items.map(i => i.name).join(' และ ');
+            speak(`ครั้งที่แล้วสั่ง ${itemsText} รวม ${order.total} บาท สถานะ ${order.status}`);
+          } else {
+            speak('ไม่มีประวัติการสั่งซื้อ');
+          }
+        } catch (e) {
+          speak('อ่านประวัติไม่ได้ค่ะ');
+          console.error(e);
+        }
+      } 
+      else {
+        speak('ขอโทษค่ะ ไม่เข้าใจคำสั่ง ลองพูดใหม่นะคะ');
+      }
+    }
+
+    // Sign in anonymously
+    auth.signInAnonymously()
+      .catch(e => console.error('Anonymous auth error', e));
+  </script>
+</body>
+</html>
